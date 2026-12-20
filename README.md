@@ -8,6 +8,14 @@
 
 ## 公開
 
+`site/theme.js` は共通部分のコピー（元は `../stellasora-shared/src/theme.js`、ここは直さない）。公開の前に、元と同じかを確かめる:
+
+```
+node ../stellasora-shared/tools/sync.mjs --check --only=top
+```
+
+✗ なら公開しない（`stellasora-shared` で `node tools/sync.mjs` を実行してから）。
+
 ```
 ../stellasora-site/node_modules/.bin/wrangler pages deploy site --project-name stellasora-top --branch main --commit-dirty=true
 ```
